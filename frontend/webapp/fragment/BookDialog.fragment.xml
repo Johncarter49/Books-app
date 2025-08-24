@@ -1,0 +1,16 @@
+<!-- frontend/webapp/fragment/BookDialog.fragment.xml -->
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+  <Dialog id="dlg" title="{= ${editMode} ? 'Buch bearbeiten' : 'Neues Buch' }" stretchOnPhone="true">
+    <VBox class="sapUiSmallMargin">
+      <Label text="Titel"/><Input value="{vm>title}" required="true"/>
+      <Label text="Autor"/><Input value="{vm>author}" required="true"/>
+      <Label text="Angelegt von"/><Input value="{vm>created_by}"/>
+    </VBox>
+    <beginButton>
+      <Button text="Speichern" type="Emphasized" press=".onSaveDialog"/>
+    </beginButton>
+    <endButton>
+      <Button text="Abbrechen" press=".onCancelDialog"/>
+    </endButton>
+  </Dialog>
+</core:FragmentDefinition>

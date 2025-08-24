@@ -1,0 +1,19 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ES2020",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "skipLibCheck": true,
+    "lib": ["ES2022", "DOM"],
+    "baseUrl": ".",
+    "paths": {
+      "sap/*": ["node_modules/@openui5/ts-types/types/sap/*"]
+    },
+    "typeRoots": [
+      "node_modules/@openui5/ts-types/types"
+    ]
+  },
+  "include": ["webapp/**/*.ts"],
+  "exclude": ["node_modules", "dist"]
+}

@@ -1,0 +1,79 @@
+<!-- frontend/webapp/view/Main.view.xml
+<mvc:View controllerName="books.ui5.controller.Main"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m">
+  <App>
+    <Page title="Bücherverwaltung">
+      <content>
+        <VBox width="100%">
+          <Toolbar>
+            <SearchField width="20rem" placeholder="Suche (Titel/Autor/Angelegt von)"
+              search=".onSearch" liveChange=".onLiveSearch"/>
+            <ToolbarSpacer/>
+            <DateRangeSelection displayFormat="yyyy-MM-dd" change=".onDateChange" />
+            <ToolbarSpacer/>
+            <Button text="Neu" type="Emphasized" press=".onCreate"/>
+            <Button text="Bearbeiten" press=".onEdit"/>
+            <Button text="Löschen" type="Negative" press=".onDelete"/>
+          </Toolbar>
+
+          <BusyIndicator visible="{vm>/busy}" text="Laden...">
+            <Table id="tbl" mode="SingleSelectLeft" items="{vm>/books}">
+              <columns>
+                <Column><Text text="Titel"/></Column>
+                <Column><Text text="Autor"/></Column>
+                <Column><Text text="Angelegt am"/></Column>
+                <Column><Text text="Angelegt von"/></Column>
+              </columns>
+              <items>
+                <ColumnListItem>
+                  <cells>
+                    <Text text="{vm>title}"/>
+                    <Text text="{vm>author}"/>
+                    <Text text="{path:'vm>created_at'}"/>
+                    <Text text="{vm>created_by}"/>
+                  </cells>
+                </ColumnListItem>
+              </items>
+            </Table>
+          </BusyIndicator>
+        </VBox>
+      </content>
+    </Page>
+  </App>
+</mvc:View> -->
+<mvc:View
+  controllerName="books.app.controller.Main"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m">
+  <Page title="Books">
+    <subHeader>
+      <Bar>
+        <contentLeft>
+          <SearchField
+            width="20rem"
+            liveChange=".onSearch"
+            placeholder="{i18n>search}" />
+        </contentLeft>
+        <contentRight>
+          <Button text="{i18n>refresh}" type="Emphasized" press=".onRefresh" />
+        </contentRight>
+      </Bar>
+    </subHeader>
+
+    <content>
+      <List
+        id="bookList"
+        items="{
+          path: 'vm>/books'
+        }">
+        <items>
+          <StandardListItem
+            title="{vm>title}"
+            description="{vm>author}"
+            info="{vm>year}" />
+        </items>
+      </List>
+    </content>
+  </Page>
+</mvc:View>
